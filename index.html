@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Aarsh!❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e57373;
+            --secondary-color: #f06292;
+            --tertiary-color: #c61230;
+            --background-color: #f7e9f3;
+            --text-color: #333;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 900px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: var(--primary-color);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #888;
+            margin-bottom: 30px;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        /* ----- CARD STYLING (FLIPBOOK-LIKE) ----- */
+        .card-container {
+            width: 350px;
+            height: 500px;
+            margin: 40px auto;
+            position: relative;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        .card-page, .card-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            background: #fff;
+            padding: 30px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-cover {
+            z-index: 10;
+            background: linear-gradient(145deg, var(--secondary-color), var(--tertiary-color));
+            color: white;
+            cursor: pointer;
+            transform-origin: left center;
+        }
+
+        .card-cover.open {
+            transform: rotateY(-180deg);
+        }
+
+        .card-page:nth-child(2) { z-index: 9; transform: rotateY(0deg); }
+        .card-page:nth-child(3) { z-index: 8; transform: rotateY(0deg); }
+        .card-page:nth-child(4) { z-index: 7; transform: rotateY(0deg); }
+        .card-page:nth-child(5) { z-index: 6; transform: rotateY(0deg); }
+
+
+        .card-page.flipped:nth-child(2) { transform: rotateY(-180deg); }
+        .card-page.flipped:nth-child(3) { transform: rotateY(-180deg); }
+        .card-page.flipped:nth-child(4) { transform: rotateY(-180deg); }
+
+
+        .card-page h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--tertiary-color);
+        }
+        .card-page p {
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .card-cover h2 { font-size: 2.5em; }
+
+        .next-btn, .prev-btn {
+            position: absolute;
+            bottom: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: opacity 0.5s;
+            opacity: 1;
+        }
+        .next-btn {
+            right: 20px;
+        }
+        .prev-btn {
+            left: 20px;
+        }
+        .card-page:first-child .prev-btn { display: none; }
+        .card-page:last-child .next-btn { display: none; }
+
+        /* ----- CAKE SECTION ----- */
+        .cake-section {
+            margin: 50px auto;
+            position: relative;
+            width: 300px;
+            height: 250px;
+        }
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 150px;
+            background: #702929;
+            border-radius: 10px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 5px;
+            right: 5px;
+            height: 40px;
+            background: #987d2b;
+            border-radius: 50%;
+        }
+
+        .candle {
+            position: absolute;
+            top: -30px;
+            width: 12px;
+            height: 40px;
+            background: #ffffff;
+            border-radius: 50% 50% 0 0;
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .candle:nth-child(1) { left: 60px; }
+        .candle:nth-child(2) { left: 120px; }
+        .candle:nth-child(3) { left: 180px; }
+        
+        .candle::after {
+            content: '🔥';
+            position: absolute;
+            top: -20px;
+            left: -8px;
+            font-size: 25px;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+        .candle.blown-out::after { opacity: 0; }
+        
+        .cake-message {
+            margin-top: 25px;
+            color: var(--tertiary-color);
+            font-weight: bold;
+        }
+
+        /* Confetti effect */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        /* ----- GIFT SECTION ----- */
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: #ff8a80;
+            border-radius: 15px;
+            margin: 40px auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+        .gift-box:hover { transform: scale(1.05); }
+        .gift-box.open .gift-lid { transform: rotateX(90deg); }
+        
+        .gift-lid {
+            width: 100%;
+            height: 40px;
+            background: #ff5252;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            top: -40px;
+            left: 0;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transform-origin: bottom;
+        }
+        
+        .gift-base {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gift-text {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .gift-content {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            margin-top: 30px;
+        }
+        
+        .book-cover {
+            width: 180px;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .download-btn:hover { background-color: var(--tertiary-color); }
+
+        /* ----- ANIMATIONS ----- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .confetti {
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            top: -10px;
+            transform-origin: center;
+            animation: confetti-fall linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="main-title">Happy Birthday, Aarsh!❤️</h1>
+        <p class="subtitle">I know I am not available on your birthday my sweetheart, but I am trying my best to make your day so special..✨</p>
+
+        <div class="card-container">
+            <div class="card-cover" id="cardCover">
+                <h2>Open This Card My Special One🫀</h2>
+            </div>
+            
+            <div class="card-page" id="page1">
+                <h2>Page 1</h2>
+                <p>My Dearest Bewakoof</p>
+                <p>I love you..My stupid, Many many Happy returns of the day.Thank you for everything.</p>
+                <button class="next-btn">Next Page</button>
+            </div>
+            
+            <div class="card-page" id="page2">
+                <h2>Page 2</h2>
+                <p>I hope this new year of your life is filled with incredible adventures, success in everything you do, and all the happiness you deserve.</p>
+                <button class="prev-btn">Previous Page</button>
+                <button class="next-btn">Next Page</button>
+            </div>
+            
+            <div class="card-page" id="page3">
+                <h2>Page 3</h2>
+                <p>Thank you for being my rock, my best friend, and my greatest supporter. My love for you grows with each passing day my bandar.</p>
+                <button class="prev-btn">Previous Page</button>
+                <button class="next-btn">Next Page</button>
+            </div>
+            
+            <div class="card-page" id="page4">
+                <h2>Page 4</h2>
+                <p>As an online gift, I wrote a book..and published on Amazon Kindle, Please acept your gift 😊</p>
+                <p>With all her love, Your Shruu ❤️</p>
+                <button class="prev-btn">Previous Page</button>
+                <button class="next-btn" id="finishCardBtn">Finish</button>
+            </div>
+        </div>
+
+        <div class="cake-section">
+            <div class="cake-box">
+                <div class="cake">
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                </div>
+                <div class="confetti-container" id="confettiContainer"></div>
+                <p class="cake-message">Blow out the candles!</p>
+                <p>To blow it, Tap that fire emojis one by one😊</p>
+            </div>
+        </div>
+
+        <div class="gift-box" id="giftBox">
+            <div class="gift-lid"></div>
+            <div class="gift-base">
+                <p class="gift-text">Open your gift my Birthday Boy✨!</p>
+            </div>
+        </div>
+
+        <div class="gift-content" id="giftContent">
+            <h3>Your Special Gift 🎁😊</h3>
+            <img src="https://m.media-amazon.com/images/I/71y525hlj6L._SY466_.jpg" alt="Kindle Book Cover" class="book-cover">
+            <p>I am gifting you a novel my idiot, A novel thats of OURS, I cant send you the hardcopy, but I hope you like it❤️ .</p>
+            <a href="https://play.google.com/store/apps/details?id=com.amazon.kindle&pcampaignid=web_share" class="download-btn">Download the app</a>
+            <p>Hey, ye kindle app h, ise download kro and login kro khudke no. se.... there you will see the book in the library section.</p>
+            <p>Read if u wish🫶🏻</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ----- Greeting Card Functionality -----
+            const cardContainer = document.querySelector('.card-container');
+            const cardCover = document.getElementById('cardCover');
+            const cardPages = document.querySelectorAll('.card-page');
+            const nextBtns = document.querySelectorAll('.next-btn');
+            const prevBtns = document.querySelectorAll('.prev-btn');
+            let currentPageIndex = 0;
+            let isAnimating = false;
+
+            // Initially hide all pages except the cover
+            cardPages.forEach(page => page.style.display = 'none');
+            cardCover.style.display = 'flex';
+
+            cardCover.addEventListener('click', () => {
+                if (isAnimating) return;
+                isAnimating = true;
+                
+                cardCover.classList.add('open');
+                setTimeout(() => {
+                    cardCover.style.display = 'none';
+                    cardPages[0].style.display = 'flex';
+                    isAnimating = false;
+                }, 1000);
+            });
+
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (isAnimating || currentPageIndex >= cardPages.length - 1) return;
+                    isAnimating = true;
+
+                    const currentPage = cardPages[currentPageIndex];
+                    currentPage.classList.add('flipped');
+                    
+                    setTimeout(() => {
+                        currentPage.style.display = 'none';
+                        currentPageIndex++;
+                        cardPages[currentPageIndex].style.display = 'flex';
+                        isAnimating = false;
+                    }, 1000);
+                });
+            });
+
+            prevBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (isAnimating || currentPageIndex <= 0) return;
+                    isAnimating = true;
+
+                    const currentPage = cardPages[currentPageIndex];
+                    currentPage.style.display = 'none';
+                    currentPageIndex--;
+                    cardPages[currentPageIndex].style.display = 'flex';
+                    cardPages[currentPageIndex].classList.remove('flipped');
+                    
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 1000);
+                });
+            });
+            
+            // Finish button functionality
+            document.getElementById('finishCardBtn').addEventListener('click', () => {
+                cardContainer.style.display = 'none';
+            });
+
+
+            // ----- Cake and Confetti Functionality -----
+            const candles = document.querySelectorAll('.candle');
+            const confettiContainer = document.getElementById('confettiContainer');
+            let candlesBlownOut = 0;
+
+            candles.forEach(candle => {
+                candle.addEventListener('click', () => {
+                    if (!candle.classList.contains('blown-out')) {
+                        candle.classList.add('blown-out');
+                        candlesBlownOut++;
+
+                        if (candlesBlownOut === candles.length) {
+                            createConfetti();
+                        }
+                    }
+                });
+            });
+
+            function createConfetti() {
+                const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.animationDuration = `${Math.random() * 2 + 3}s`;
+                    confetti.style.animationDelay = `${Math.random() * 2}s`;
+                    confetti.style.transform = `scale(${Math.random() * 0.8 + 0.2})`;
+                    confettiContainer.appendChild(confetti);
+                }
+            }
+
+            // ----- Gift Box Functionality -----
+            const giftBox = document.getElementById('giftBox');
+            const giftContent = document.getElementById('giftContent');
+
+            giftBox.addEventListener('click', () => {
+                giftBox.classList.add('open');
+                setTimeout(() => {
+                    giftBox.style.display = 'none';
+                    giftContent.style.display = 'block';
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
